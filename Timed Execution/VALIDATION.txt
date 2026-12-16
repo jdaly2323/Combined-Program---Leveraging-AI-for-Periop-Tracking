@@ -1,0 +1,30 @@
+Static validation report — historical September 28 archive
+
+Input: investigator-supplied 4,308-line historical source (pasted text).
+Input SHA-256: b12ac85bcbc4a8020b2dfc7f1efbc69b5038987d0815d663b24dec55a010adf2
+Sanitized source SHA-256: f07e53f011e3d43beec31f486cf8115f2c399ba144bd4f5380bee3ada44798d6
+
+PASS: original and sanitized sources parse; sanitized source compiles.
+PASS: all 84 top-level function/class names retained.
+PASS: AST changes confined to RedcapClient, load_step_rows, main, process_step_account; other top-level definitions unchanged.
+PASS: targeted scan finds no original medical-record-number field references, institutional endpoint, or original mount path.
+PASS: historical manifest confirms garminconnect 0.3.10, stored-token-only execution, pacing disabled, full sweep, ACCS query through POD120.
+
+Isolated pure-helper tests using synthetic values (not an end-to-end pipeline test):
+PASS: Zero takes priority over fallback
+PASS: Missing falls back to zero
+PASS: Missing values remain missing
+PASS: Nested zero preserved
+PASS: Summary fallback preserves zero
+PASS: Absent summary value remains missing
+PASS: Sleep zero converts to zero minutes
+PASS: Missing sleep remains missing
+PASS: Sleep without steps is eligible
+PASS: Zero steps count as available
+PASS: All missing metrics are not eligible
+PASS: Readback zero is not blank
+PASS: Readback zero matches zero
+PASS: Blank readback matches missing
+
+No Garmin or REDCap requests, no live credentials, no workbook access, and no full pipeline execution were performed.
+The supplied source cannot be proven byte-identical to the historical executed file. Static checks do not establish absence of all security issues, correctness of participant attribution, or end-to-end equivalence.
